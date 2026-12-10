@@ -1,18 +1,19 @@
 import java.util.Scanner;
-public class Main{
-    static String ans(int n){
-        if(n > 2 && n%2 == 0){
-            return "Yes";
+ 
+public class Solution{
+    
+    public static void main(String args[]){
+     Scanner sc = new Scanner(System.in);
+        int w = sc.nextInt();
+        
+        if(w <= 2){
+            System.out.println("NO");
+        }
+        else if(w % 2 == 0){
+            System.out.println("YES");
         }
         else{
-            return "No";
+            System.out.println("NO");
         }
-        
     }
-    public static void main(String[] args){
-     Scanner sc= new Scanner(System.in);
-     int w=sc.nextInt();
-     System.out.println(ans(w));
-    }
-    
 }
