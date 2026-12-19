@@ -1,10 +1,17 @@
 class Solution {
-    // Sorting approach. Time O(n log n), Space O(n)
+    // Time O(n), Space O(1). Lowercase a to z only
     public boolean isAnagram(String s, String t) {
-        char[] a = s.toCharArray();
-        char[] b = t.toCharArray();
-        Arrays.sort(a);
-        Arrays.sort(b);
-        return Arrays.equals(a, b);
+        if (s.length() != t.length())
+            return false;
+        int[] count = new int[26];
+        for (int i = 0; i < s.length(); i++) {
+            count[s.charAt(i) - 'a']++;
+            count[t.charAt(i) - 'a']--;
+        }
+        for (int c : count) {
+            if (c != 0)
+                return false;
+        }
+        return true;
     }
 }
