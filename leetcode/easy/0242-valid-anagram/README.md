@@ -36,19 +36,26 @@ Java
 ## Solution
 
 **Language:** Java  
-**Runtime:** 4 ms (beats 90.59%)  
-**Memory:** 46.3 MB (beats 9.81%)  
-**Submitted:** 2026-12-19T07:11:15.621Z  
+**Runtime:** 6 ms (beats 55.13%)  
+**Memory:** 43.8 MB (beats 79.71%)  
+**Submitted:** 2026-12-19T07:12:32.166Z  
 
 ```java
 class Solution {
-    // Sorting approach. Time O(n log n), Space O(n)
+    // Time O(n), Space O(1). Lowercase a to z only
     public boolean isAnagram(String s, String t) {
-        char[] a = s.toCharArray();
-        char[] b = t.toCharArray();
-        Arrays.sort(a);
-        Arrays.sort(b);
-        return Arrays.equals(a, b);
+        if (s.length() != t.length())
+            return false;
+        int[] count = new int[26];
+        for (int i = 0; i < s.length(); i++) {
+            count[s.charAt(i) - 'a']++;
+            count[t.charAt(i) - 'a']--;
+        }
+        for (int c : count) {
+            if (c != 0)
+                return false;
+        }
+        return true;
     }
 }
 ```
