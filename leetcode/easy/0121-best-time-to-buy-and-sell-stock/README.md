@@ -43,22 +43,22 @@ Explanation: In this case, no transactions are done and the max profit = 0.
 ## Solution
 
 **Language:** Java  
-**Runtime:** 0 ms  
-**Memory:** 42.1 MB  
-**Submitted:** 2026-12-22T05:15:01.253Z  
+**Runtime:** 1 ms (beats 99.95%)  
+**Memory:** 93.9 MB (beats 47.65%)  
+**Submitted:** 2026-12-22T05:15:07.972Z  
 
 ```java
 class Solution {
     // Time O(n), Space O(1)
-public int maxProfit(int[] prices) {
-int low = Integer.MAX_VALUE;
-int best = 0;
-for (int price : prices) {
-low = Math.min(low, price);
-best = Math.max(best, price - low);
-}
-return best;
-}
+    public int maxProfit(int[] prices) {
+        int low = Integer.MAX_VALUE;
+        int best = 0;
+        for (int price : prices) {
+            low = Math.min(low, price);
+            best = Math.max(best, price - low);
+        }
+        return best;
+    }
 }
 ```
 
