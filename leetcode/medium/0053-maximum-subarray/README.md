@@ -54,22 +54,22 @@ Explanation: The subarray [5,4,-1,7,8] has the largest sum 23.
 ## Solution
 
 **Language:** Java  
-**Runtime:** 0 ms  
-**Memory:** 42 MB  
-**Submitted:** 2026-12-23T04:41:38.082Z  
+**Runtime:** 1 ms (beats 100.00%)  
+**Memory:** 76.7 MB (beats 43.66%)  
+**Submitted:** 2026-12-23T04:41:44.392Z  
 
 ```java
 class Solution {
     // Kadane's algorithm. Time O(n), Space O(1)
-public int maxSubArray(int[] nums) {
-int current = nums[0];
-int best = nums[0];
-for (int i = 1; i < nums.length; i++) {
-current = Math.max(nums[i], current + nums[i]);
-best = Math.max(best, current);
-}
-return best;
-}
+    public int maxSubArray(int[] nums) {
+        int current = nums[0];
+        int best = nums[0];
+        for (int i = 1; i < nums.length; i++) {
+            current = Math.max(nums[i], current + nums[i]);
+            best = Math.max(best, current);
+        }
+        return best;
+    }
 }
 ```
 
