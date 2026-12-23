@@ -4,14 +4,17 @@
 
 ## Problem
 
-Given an integer array `nums`, find the subarray with the largest sum, and return  *its sum*.
+Given an integer array `nums`, find the subarray with the largest sum, and return *its sum*.
 
  
 
+Original
+Java
  **Example 1:** 
 
 ```
-Input: nums = [-2,1,-3,4,-1,2,1,-5,4]
+Input:
+int[] nums = new int[]{-2, 1, -3, 4, -1, 2, 1, -5, 4};
 Output: 6
 Explanation: The subarray [4,-1,2,1] has the largest sum 6.
 
@@ -20,7 +23,8 @@ Explanation: The subarray [4,-1,2,1] has the largest sum 6.
  **Example 2:** 
 
 ```
-Input: nums = [1]
+Input:
+int[] nums = new int[]{1};
 Output: 1
 Explanation: The subarray [1] has the largest sum 1.
 
@@ -29,7 +33,8 @@ Explanation: The subarray [1] has the largest sum 1.
  **Example 3:** 
 
 ```
-Input: nums = [5,4,-1,7,8]
+Input:
+int[] nums = new int[]{5, 4, -1, 7, 8};
 Output: 23
 Explanation: The subarray [5,4,-1,7,8] has the largest sum 23.
 
@@ -39,36 +44,32 @@ Explanation: The subarray [5,4,-1,7,8] has the largest sum 23.
 
  **Constraints:** 
 
-- 1 <= nums.length <= 105
-- -104 <= nums[i] <= 104
+- `1 <= nums.length <= 105`
+- `-104 <= nums[i] <= 104`
 
  
 
- **Follow up:**  If you have figured out the `O(n)` solution, try coding another solution using the  **divide and conquer**  approach, which is more subtle.
+ **Follow up:** If you have figured out the `O(n)` solution, try coding another solution using the **divide and conquer** approach, which is more subtle.
 
 ## Solution
 
 **Language:** Java  
-**Runtime:** 1 ms (beats 99.94%)  
-**Memory:** 76.9 MB (beats 96.03%)  
-**Submitted:** 2026-08-31T16:46:28.206Z  
+**Runtime:** 0 ms  
+**Memory:** 42 MB  
+**Submitted:** 2026-12-23T04:41:38.082Z  
 
 ```java
 class Solution {
-    public int maxSubArray(int[] nums) {
-
-        int current = nums[0];
-        int max = nums[0];
-
-        for (int i = 1; i < nums.length; i++) {
-
-            current = Math.max(nums[i], current + nums[i]);
-
-            max = Math.max(max, current);
-        }
-
-        return max;
-    }
+    // Kadane's algorithm. Time O(n), Space O(1)
+public int maxSubArray(int[] nums) {
+int current = nums[0];
+int best = nums[0];
+for (int i = 1; i < nums.length; i++) {
+current = Math.max(nums[i], current + nums[i]);
+best = Math.max(best, current);
+}
+return best;
+}
 }
 ```
 
