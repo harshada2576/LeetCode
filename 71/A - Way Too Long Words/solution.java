@@ -1,27 +1,17 @@
-import java.util.Scanner;
-public class Main{
-    static String ans(String str){
-        if(str.length()>10){
-        StringBuilder sb = new StringBuilder();
-        sb.append(str.charAt(0));
-        sb.append(str.length()-2);
-        sb.append(str.charAt(str.length()-1));
-        return sb.toString();            
-        }
-        else{
-            return str;
-        }
-        
-    }
-    public static void main(String[] args){
-     Scanner sc= new Scanner(System.in);
-          int n=sc.nextInt();
-          while(n>0){
-            String w=sc.next();
-     System.out.println(ans(w));
-     n--;
-          }
+import java.util.*;
  
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int t = sc.nextInt();
+ 
+        while (t-- > 0) {
+            String s = sc.next();
+            if (s.length() > 10) {
+                System.out.println(s.charAt(0) + "" + (s.length() - 2) + s.charAt(s.length() - 1));
+            } else {
+                System.out.println(s);
+            }
+        }
     }
-    
 }
