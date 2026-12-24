@@ -1,17 +1,12 @@
 class Solution {
-    // Time O(n), Space O(1). Lowercase a to z only
-    public boolean isAnagram(String s, String t) {
-        if (s.length() != t.length())
+    public boolean isAnagram(String a, String b) {
+        if (a.length() != b.length())
             return false;
-        int[] count = new int[26];
-        for (int i = 0; i < s.length(); i++) {
-            count[s.charAt(i) - 'a']++;
-            count[t.charAt(i) - 'a']--;
-        }
-        for (int c : count) {
-            if (c != 0)
-                return false;
-        }
-        return true;
+        char[] arrA = a.toCharArray();
+        char[] arrB = b.toCharArray();
+        java.util.Arrays.sort(arrA);
+        java.util.Arrays.sort(arrB);
+        return java.util.Arrays.equals(arrA, arrB);
+
     }
 }
