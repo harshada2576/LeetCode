@@ -45,23 +45,23 @@ Java
 ## Solution
 
 **Language:** Java  
-**Runtime:** 1 ms  
-**Memory:** 42.2 MB  
-**Submitted:** 2026-12-27T04:45:36.506Z  
+**Runtime:** 7 ms (beats 85.35%)  
+**Memory:** 49.3 MB (beats 49.92%)  
+**Submitted:** 2026-12-27T04:45:44.756Z  
 
 ```java
 class Solution {
     // Time O(n × k log k), Space O(n × k)
-public List<List<String>> groupAnagrams(String[] strs) {
-Map<String, List<String>> groups = new HashMap<>();
-for (String word : strs) {
-char[] letters = word.toCharArray();
-Arrays.sort(letters);
-String key = new String(letters);
-groups.computeIfAbsent(key, k -> new ArrayList<>()).add(word);
-}
-return new ArrayList<>(groups.values());
-}
+    public List<List<String>> groupAnagrams(String[] strs) {
+        Map<String, List<String>> groups = new HashMap<>();
+        for (String word : strs) {
+            char[] letters = word.toCharArray();
+            Arrays.sort(letters);
+            String key = new String(letters);
+            groups.computeIfAbsent(key, k -> new ArrayList<>()).add(word);
+        }
+        return new ArrayList<>(groups.values());
+    }
 }
 ```
 
