@@ -4,18 +4,21 @@
 
 ## Problem
 
-Given an integer array `nums`, return  *an array*  `answer`  *such that*  `answer[i]`  *is equal to the product of all the elements of*  `nums`  *except*  `nums[i]`.
+Given an integer array `nums`, return *an array* `answer` *such that* `answer[i]` *is equal to the product of all the elements of* `nums` *except* `nums[i]`.
 
-The product of any prefix or suffix of `nums` is  **guaranteed**  to fit in a  **32-bit**  integer.
+The product of any prefix or suffix of `nums` is **guaranteed** to fit in a **32-bit** integer.
 
 You must write an algorithm that runs in `O(n)` time and without using the division operation.
 
  
 
+Original
+Java
  **Example 1:** 
 
 ```
-Input: nums = [1,2,3,4]
+Input:
+int[] nums = new int[]{1, 2, 3, 4};
 Output: [24,12,8,6]
 
 ```
@@ -23,7 +26,8 @@ Output: [24,12,8,6]
  **Example 2:** 
 
 ```
-Input: nums = [-1,1,0,-3,3]
+Input:
+int[] nums = new int[]{-1, 1, 0, -3, 3};
 Output: [0,0,9,0,0]
 
 ```
@@ -32,39 +36,38 @@ Output: [0,0,9,0,0]
 
  **Constraints:** 
 
-- 2 <= nums.length <= 105
-- -30 <= nums[i] <= 30
-- The input is generated such that answer[i] is guaranteed to fit in a 32-bit integer.
+- `2 <= nums.length <= 105`
+- `-30 <= nums[i] <= 30`
+- The input is generated such that `answer[i]` is **guaranteed** to fit in a **32-bit** integer.
 
  
 
- **Follow up:**  Can you solve the problem in `O(1)` extra space complexity? (The output array  **does not**  count as extra space for space complexity analysis.)
+ **Follow up:**  Can you solve the problem in `O(1)` extra space complexity? (The output array **does not** count as extra space for space complexity analysis.)
 
 ## Solution
 
 **Language:** Java  
-**Runtime:** 2 ms (beats 93.04%)  
-**Memory:** 72.2 MB (beats 29.92%)  
-**Submitted:** 2026-09-15T16:42:33.579Z  
+**Runtime:** 2 ms (beats 95.59%)  
+**Memory:** 71.4 MB (beats 58.57%)  
+**Submitted:** 2026-12-29T05:15:55.312Z  
 
 ```java
 class Solution {
+    // Time O(n), extra Space O(1) (output not counted)
     public int[] productExceptSelf(int[] nums) {
         int n = nums.length;
-        int[] ans = new int[n];
-
-        ans[0] = 1;
-        for (int i = 1; i < n; i++) {
-            ans[i] = ans[i - 1] * nums[i - 1];
+        int[] answer = new int[n];
+        int left = 1;
+        for (int i = 0; i < n; i++) {
+            answer[i] = left;
+            left *= nums[i];
         }
-
-        int suffix = 1;
+        int right = 1;
         for (int i = n - 1; i >= 0; i--) {
-            ans[i] *= suffix;
-            suffix *= nums[i];
+            answer[i] *= right;
+            right *= nums[i];
         }
-
-        return ans;
+        return answer;
     }
 }
 ```
