@@ -4,14 +4,16 @@
 
 ## Problem
 
-Given a non-negative integer `x`, return  *the square root of* `x` *rounded down to the nearest integer*. The returned integer should be  **non-negative**  as well.
+Given a non-negative integer `x`, return *the square root of* `x` *rounded down to the nearest integer*. The returned integer should be **non-negative** as well.
 
-You  **must not use**  any built-in exponent function or operator.
+You **must not use** any built-in exponent function or operator.
 
-- For example, do not use pow(x, 0.5) in c++ or x ** 0.5 in python.
+- For example, do not use `pow(x, 0.5)` in c++ or `x ** 0.5` in python.
 
  
 
+Original
+Java
  **Example 1:** 
 
 ```
@@ -34,14 +36,14 @@ Explanation: The square root of 8 is 2.82842..., and since we round it down to t
 
  **Constraints:** 
 
-- 0 <= x <= 231 - 1
+- `0 <= x <= 231 - 1`
 
 ## Solution
 
 **Language:** Java  
-**Runtime:** 1 ms (beats 99.57%)  
-**Memory:** 42.8 MB (beats 8.92%)  
-**Submitted:** 2026-09-21T15:56:09.376Z  
+**Runtime:** 2 ms (beats 98.46%)  
+**Memory:** 42.3 MB (beats 25.93%)  
+**Submitted:** 2026-12-30T17:51:10.906Z  
 
 ```java
 class Solution {
