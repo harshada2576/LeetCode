@@ -63,8 +63,8 @@ Output: 1
 
 **Language:** Java  
 **Runtime:** 0 ms (beats 100.00%)  
-**Memory:** 42 MB (beats 6.36%)  
-**Submitted:** 2026-12-30T18:07:10.853Z  
+**Memory:** 42.1 MB (beats 6.36%)  
+**Submitted:** 2026-12-30T18:10:24.535Z  
 
 ```java
 /** 
@@ -83,14 +83,13 @@ public class Solution extends GuessGame {
         while (left <= right) {
            int  mid = left + (right - left) / 2;
             if (guess(mid) == -1)
-                right = mid -1 ;
-            else if(guess(mid) == 1)
-                left = mid + 1 ;
+                right = mid - 1;
+            else if (guess(mid) == 1)
+                left = mid + 1;
             else if (guess(mid) == 0)
-                return mid; 
+                return mid;
         }
-
-                return left;
+        return -1;
     }
 }
 ```
