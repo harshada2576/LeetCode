@@ -64,28 +64,34 @@ The only distinct string is "b". Since there are fewer than 3 distinct strings, 
 ## Solution
 
 **Language:** Java  
-**Runtime:** 0 ms  
-**Memory:** 42.4 MB  
-**Submitted:** 2026-12-30T17:24:27.989Z  
+**Runtime:** 66 ms (beats 13.39%)  
+**Memory:** 46.1 MB (beats 5.63%)  
+**Submitted:** 2026-12-30T17:24:33.057Z  
 
 ```java
+import java.util.ArrayList;
+
 class Solution {
     public String kthDistinct(String[] arr, int k) {
-       ArrayList<String> unique = new ArrayList<>();
-        for(int i=0; i < arr.length; i++){
-            if(!unique.contains(arr[i]))
+        ArrayList<String> seen = new ArrayList<>();
+        ArrayList<String> unique = new ArrayList<>();
+
+        for (int i = 0; i < arr.length; i++) {
+            if (!seen.contains(arr[i])) {
+                seen.add(arr[i]);
                 unique.add(arr[i]);
-            else {
+            } else {
                 unique.remove(arr[i]);
             }
         }
-             if(k > unique.size())
-                 return "";
-             else {
-        return unique.get(k-1);
-             }
+
+        if (k > unique.size()) {
+            return "";
+        }
+        return unique.get(k - 1);
     }
 }
+
 ```
 
 ---
