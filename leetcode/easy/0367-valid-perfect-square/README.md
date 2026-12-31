@@ -42,12 +42,14 @@ Explanation: We return false because 3.742 * 3.742 = 14 and 3.742 is not an inte
 
 **Language:** Java  
 **Runtime:** 0 ms  
-**Memory:** 42 MB  
-**Submitted:** 2026-12-31T17:15:32.957Z  
+**Memory:** 41.6 MB  
+**Submitted:** 2026-12-31T17:16:29.496Z  
 
 ```java
 class Solution {
     public boolean isPerfectSquare(int num) {
+        if(num < 2)
+            return true;
        int left = 1;
        int right = num / 2;
        while(left <= right ){
@@ -57,7 +59,7 @@ class Solution {
         else if(mid * mid < num)
             left = mid + 1;
         else 
-            right = mid ;
+            right = mid - 1;
        } 
        return false;
     }
