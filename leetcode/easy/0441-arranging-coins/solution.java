@@ -1,15 +1,22 @@
 class Solution {
     public int arrangeCoins(int n) {
-        int num = n;
-       int rows = 0;
-       int sum = 0;
-       int i = 1;
-       while(sum <= num && n >= i){
-        sum = sum + i;
-        n = n - i;
-        rows = rows + 1;
-        i = i + 1;
-       } 
-       return rows ;
-    }
+       long left = 1;
+        long right = n;   // max possible rows
+
+        while (left <= right) {
+            long mid = left + (right - left) / 2;
+
+            long coinsNeeded = mid * (mid + 1) / 2;
+
+            if (coinsNeeded == n) {
+                return (int) mid;
+            } else if (coinsNeeded < n) {
+                left = mid + 1;   // we can try more rows
+            } else {
+                right = mid - 1;  // too many coins, reduce rows
+            }
+        }
+
+        return (int) right;  // right is the largest k where sum(k) ≤ n
+   }
 }
