@@ -4,16 +4,20 @@
 
 ## Problem
 
-You are given an array of characters `letters` that is sorted in  **non-decreasing order**, and a character `target`. There are  **at least two different**  characters in `letters`.
+You are given an array of characters `letters` that is sorted in **non-decreasing order**, and a character `target`. There are **at least two different** characters in `letters`.
 
-Return  *the smallest character in* `letters` *that is lexicographically greater than* `target`. If such a character does not exist, return the first character in `letters`.
+Return *the smallest character in* `letters` *that is lexicographically greater than* `target`. If such a character does not exist, return the first character in `letters`.
 
  
 
+Original
+Java
  **Example 1:** 
 
 ```
-Input: letters = ["c","f","j"], target = "a"
+Input:
+char[] letters = new char[]{'c', 'f', 'j'};
+char target = 'a';
 Output: "c"
 Explanation: The smallest character that is lexicographically greater than 'a' in letters is 'c'.
 
@@ -22,7 +26,9 @@ Explanation: The smallest character that is lexicographically greater than 'a' i
  **Example 2:** 
 
 ```
-Input: letters = ["c","f","j"], target = "c"
+Input:
+char[] letters = new char[]{'c', 'f', 'j'};
+char target = 'c';
 Output: "f"
 Explanation: The smallest character that is lexicographically greater than 'c' in letters is 'f'.
 
@@ -31,7 +37,9 @@ Explanation: The smallest character that is lexicographically greater than 'c' i
  **Example 3:** 
 
 ```
-Input: letters = ["x","x","y","y"], target = "z"
+Input:
+char[] letters = new char[]{'x', 'x', 'y', 'y'};
+char target = 'z';
 Output: "x"
 Explanation: There are no characters in letters that is lexicographically greater than 'z' so we return letters[0].
 
@@ -41,18 +49,18 @@ Explanation: There are no characters in letters that is lexicographically greate
 
  **Constraints:** 
 
-- 2 <= letters.length <= 104
-- letters[i] is a lowercase English letter.
-- letters is sorted in non-decreasing order.
-- letters contains at least two different characters.
-- target is a lowercase English letter.
+- `2 <= letters.length <= 104`
+- `letters[i]` is a lowercase English letter.
+- `letters` is sorted in **non-decreasing** order.
+- `letters` contains at least two different characters.
+- `target` is a lowercase English letter.
 
 ## Solution
 
 **Language:** Java  
 **Runtime:** 0 ms (beats 100.00%)  
-**Memory:** 46.4 MB (beats 50.89%)  
-**Submitted:** 2026-09-16T16:29:54.531Z  
+**Memory:** 45.8 MB (beats 48.16%)  
+**Submitted:** 2026-12-31T17:44:17.659Z  
 
 ```java
 class Solution {
