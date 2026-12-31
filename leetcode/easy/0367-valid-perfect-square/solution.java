@@ -6,9 +6,10 @@ class Solution {
        int right = num / 2;
        while(left <= right ){
         int mid = left + (right - left) / 2;
-        if(mid * mid == num)
+        long sq = (long)mid * mid;
+        if(sq == num)
             return true;
-        else if(mid * mid < num)
+        else if(sq < num)
             left = mid + 1;
         else 
             right = mid - 1;
