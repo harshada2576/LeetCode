@@ -41,9 +41,9 @@ Explanation: We return false because 3.742 * 3.742 = 14 and 3.742 is not an inte
 ## Solution
 
 **Language:** Java  
-**Runtime:** 0 ms  
-**Memory:** 41.6 MB  
-**Submitted:** 2026-12-31T17:16:29.496Z  
+**Runtime:** 0 ms (beats 100.00%)  
+**Memory:** 42.2 MB (beats 7.94%)  
+**Submitted:** 2026-12-31T17:16:34.609Z  
 
 ```java
 class Solution {
@@ -54,9 +54,10 @@ class Solution {
        int right = num / 2;
        while(left <= right ){
         int mid = left + (right - left) / 2;
-        if(mid * mid == num)
+        long sq = (long)mid * mid;
+        if(sq == num)
             return true;
-        else if(mid * mid < num)
+        else if(sq < num)
             left = mid + 1;
         else 
             right = mid - 1;
