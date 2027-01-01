@@ -17,9 +17,7 @@ Java
  **Example 1:** 
 
 ```
-Input:
-int n = 5;
-int bad = 4;
+Input: n = 5, bad = 4
 Output: 4
 Explanation:
 call isBadVersion(3) -> false
@@ -32,9 +30,7 @@ Then 4 is the first bad version.
  **Example 2:** 
 
 ```
-Input:
-int n = 1;
-int bad = 1;
+Input: n = 1, bad = 1
 Output: 1
 
 ```
@@ -48,9 +44,9 @@ Output: 1
 ## Solution
 
 **Language:** Java  
-**Runtime:** 13 ms (beats 99.87%)  
-**Memory:** 41.8 MB (beats 6.71%)  
-**Submitted:** 2026-12-31T16:08:59.961Z  
+**Runtime:** 14 ms (beats 64.71%)  
+**Memory:** 42.1 MB (beats 6.78%)  
+**Submitted:** 2027-01-01T17:27:34.372Z  
 
 ```java
 /* The isBadVersion API is defined in the parent class VersionControl.
